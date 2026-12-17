@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Tamanna ke liye</title>
+<meta name="claude:search" content="A romantic interactive page in Hinglish. A carved door opens onto a dark mosque courtyard, five lanterns light up one by one with a message each, a ring box opens with a question, and saying yes turns night into dawn and reveals an engagement card where the bride picks the date. Also called a sorry page, proposal page or mangni invitation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071a26">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Amiri:wght@400;700&family=El+Messiri:wght@500;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--night:#071a26;--iv:#fdf0e4;--ink:#2b1418;--rose:#a3142f;--gold:#f0c878}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{background:var(--night)}
+body{margin:0;color:#fff;font:500 19px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:"El Messiri",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}.ar{font-family:Amiri,serif;direction:rtl}
+button,a,input,textarea{font:inherit;color:inherit}svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border:0;border-radius:99px;background:var(--rose);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.ghost{background:#071a26e0;border:1px solid var(--gold)}
+#scene{position:fixed;inset:0;width:100%;height:100%;background:var(--night) center/cover}
+.st{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+.st.on{opacity:1;visibility:visible;transition:opacity 1.2s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<style>
+#gate{position:fixed;inset:0;z-index:20;border:0;padding:0;background:none;width:100%;cursor:pointer;overflow:hidden;transition:opacity 1s 3.6s}
+#box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:50% 64%;perspective:1500px;perspective-origin:50% 55%;transition:transform 3.2s 1.5s cubic-bezier(.55,0,.6,1)}
+#box img{position:absolute;display:block}#box .full{inset:0;width:100%;height:100%}
+#dk{transition:opacity 1.9s}.lit #dk{opacity:0;animation:strike 1.9s}
+@keyframes strike{0%{opacity:1}12%{opacity:.35}18%{opacity:.9}30%{opacity:.3}38%{opacity:.65}100%{opacity:0}}
+#lf{transform-origin:0 50%}#rt{transform-origin:100% 50%}.leaf{transition:transform 2.6s cubic-bezier(.5,0,.25,1)}
+.open #lf{transform:rotateY(82deg)}.open #rt{transform:rotateY(-82deg)}.open #box{transform:translate(-50%,-50%) scale(3.3)}
+#gate.open{opacity:0;pointer-events:none}#gate.gone{display:none}
+#ask{position:absolute;left:50%;bottom:max(4.5vh,22px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#071a26ec;border:1px solid var(--gold);border-radius:26px;padding:12px 26px;font:600 20px/1.35 "El Messiri",serif;transition:opacity .5s}
+.lit #ask{opacity:0}
+</style>
+<button id="gate"><span id="box"><img id="lf" class="leaf" alt=""><img id="rt" class="leaf" alt=""><img id="fr" class="full" alt=""><img id="dk" class="full" alt=""></span><span id="ask">Tamanna, ek baar darwaza kholo na?</span></button>
+
+<style>
+#lamps{display:flex;justify-content:center;gap:clamp(0px,2vw,34px);align-items:flex-start}
+.lamp{width:clamp(64px,12vw,104px);padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:sw 6s ease-in-out infinite}
+.lamp svg{width:100%;overflow:visible}.lamp .f{opacity:0;transition:opacity .9s}.lamp.on .f{opacity:1}
+.lamp.next .ha{animation:ha 1.8s ease-in-out infinite}
+@keyframes ha{50%{opacity:.75}}
+@keyframes sw{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+#say{position:absolute;left:50%;bottom:max(6vh,28px);transform:translateX(-50%);width:min(560px,100% - 28px);min-height:150px;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;background:#071a26d9;border:1px solid #f0c87888;border-radius:24px;padding:22px 24px}
+#say p{font:500 clamp(21px,5.4vw,27px)/1.4 "El Messiri",serif}
+#say p.in{animation:in .9s both}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+</style>
+<section id="s1" class="st"><div id="lamps"></div><div id="say"><p id="line" aria-live="polite">Aap rooth gayi to yahan ke chiragh bujh gaye. Ek jala kar dekho.</p><button class="btn" id="to2" hidden>Ek aakhri cheez hai</button></div></section>
+
+<style>
+#s2,#s5{background:#1c0d0c}#ring,#jodi{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+#s2::after,#s5::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#1c0d0c00,#1c0d0c 68%);pointer-events:none}
+#jq p{font:500 clamp(22px,5.8vw,30px)/1.35 "El Messiri",serif;min-height:2.7em;display:grid;place-content:center}#jq,#q{position:absolute;z-index:2;left:50%;bottom:max(5vh,24px);transform:translateX(-50%);width:min(560px,100% - 28px);text-align:center;display:grid;gap:16px;justify-items:center}
+#q h1{font-size:clamp(32px,8.6vw,50px);text-shadow:0 2px 14px #000a}#q p{text-shadow:0 1px 8px #000}
+#ans{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+</style>
+<section id="s2" class="st"><canvas id="ring" role="button" tabindex="0" aria-label="Dibba kholo"></canvas>
+  <div id="q"><h1 id="qh">Yeh dibba aapke liye hai</h1><p id="qp">Chhoo kar kholo</p><div id="ans" hidden><button class="btn" id="yes">Haan, maan gayi</button><button class="btn ghost" id="no">Abhi thoda gussa hai</button></div></div></section>
+
+<style>
+.card{position:fixed;inset:0;overflow-y:auto;padding:clamp(120px,32vh,330px) 12px 40px}
+.card .b{background:var(--iv);color:var(--ink);width:min(100%,680px);margin:auto;border-radius:44% 44% 22px 22px/170px 170px 22px 22px;padding:84px clamp(20px,6vw,60px) 44px;text-align:center;border:2px solid #c9993f;outline:8px solid var(--iv)}
+.card h2{font-size:clamp(31px,7.4vw,44px);color:var(--rose)}
+.u{font:500 clamp(30px,8vw,44px)/2.1 "Noto Nastaliq Urdu",serif;direction:rtl;color:#8a5a14}
+.ay{font-size:clamp(24px,6vw,32px);line-height:1.95;margin-top:18px}
+.nm{font:600 clamp(34px,8.6vw,52px)/1.15 "El Messiri",serif;color:var(--rose);margin-top:8px}
+.k{border-top:1px solid #dcb795;margin-top:26px;padding-top:24px}
+label{display:grid;gap:8px;font-weight:700;text-align:left;margin:18px 0}
+input,textarea{background:#fff;color:var(--ink);border:2px solid #c79a7d;border-radius:12px;padding:12px 14px;width:100%;min-height:52px;font-size:18px;font-weight:500}
+#pick{font:600 25px/1.35 "El Messiri",serif;min-height:34px}
+small{font-size:15px}.lnk{background:none;border:0;text-decoration:underline;text-underline-offset:5px;min-height:48px;cursor:pointer}
+#mw{font:600 23px/1.4 "El Messiri",serif;color:var(--rose);transition:text-shadow 1s;margin:8px 0}#mw.bj{animation:gl 3.4s ease-in-out infinite}
+@keyframes gl{50%{text-shadow:0 0 16px #f0b94a}}
+#vol{position:fixed;z-index:15;top:max(10px,env(safe-area-inset-top,0px));right:10px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #f0c87899;background:#071a26d9;font-size:15px;cursor:pointer}
+#ap{position:fixed;z-index:15;top:max(10px,env(safe-area-inset-top,0px));left:10px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #f0c87899;background:#071a26d9;font-size:15px;cursor:pointer}
+#pet i{position:fixed;top:-30px;z-index:30;width:15px;height:20px;border-radius:80% 10% 70% 30%;background:linear-gradient(140deg,#fff,#eadccb);box-shadow:0 1px 3px #0004;pointer-events:none;animation:fall linear 2 both}
+#pet i.r{background:linear-gradient(140deg,#e2475d,#7c0b20)}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(640deg) rotateY(500deg)}}
+</style>
+<section id="s5" class="st"><canvas id="jodi" role="img" aria-label="Irffu safed gulab le kar Tammo ko mana raha hai"></canvas>
+  <div id="jq"><p id="jl" aria-live="polite"></p><button class="btn" id="jb"></button></div></section>
+
+<section id="s3" class="st"><div class="card"><div class="b">
+  <p>Alhamdulillah, subah ho gayi</p><h2>Tammo maan gayi!</h2>
+  <p class="u" lang="ur">عرفان و تمنا</p>
+  <p class="ar ay" lang="ar">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  <p id="mw">Aur usne tumhare darmiyan mohabbat aur rehmat rakh di.</p><small>Surah Ar-Rum, 30:21 se</small><br><button class="lnk" id="snd">Aayat suno</button>
+  <div class="k"><p>Mangni mubarak</p><p class="nm">Irfan Shaikh</p><p>Roshan Shaikh ke bete</p><p class="nm">Tamanna Shaikh</p><p>Maheboob Shaikh ki beti</p></div>
+  <div class="k"><p>Jagah</p><p class="nm" style="font-size:34px">Aradkheda</p></div>
+  <div class="k"><h2 style="font-size:31px">Tareekh aap chunogi</h2><label>Mangni ki tareekh<input type="date" id="dt"></label><p id="pick" aria-live="polite"></p><br><a class="btn" id="w1" target="_blank" rel="noopener" href="https://wa.me/">Irfan ko WhatsApp karo</a></div>
+</div></div></section>
+
+<section id="s4" class="st"><div class="card"><div class="b">
+  <h2>Koi baat nahi</h2><p style="margin-top:14px">Gussa hona aapka haq hai. Jitna waqt chahiye, lo. Main kahin nahi ja raha, aur jawab ki koi jaldi nahi hai.</p>
+  <label>Jo dil mein hai, likh do. Main sirf sununga.<textarea id="tx" rows="4"></textarea></label>
+  <a class="btn" id="w2" target="_blank" rel="noopener" href="https://wa.me/">Irfan ko bhejo</a><br><button class="lnk" id="bk">Wapas anguthi ke paas</button>
+</div></div></section>
+<button id="vol">Awaaz band</button><button id="ap" hidden>Roko</button>
+<div id="pet" aria-hidden="true"></div>
+
+<script src="images.js"></script>
+<script src="box.js"></script>
+<script src="audio.js"></script>
+<script>
+{
+/* ========= YAHAN BADLO ========= */
+const WHATSAPP='918767937612'; // Irfan ka number: country code ke saath, sirf digits
+const JODI=[ // [likhai, button]
+ ['Yeh hai Irffu. Aur yeh hai Tammo, jo apne Irffu se rooth gayi hai.','Irffu ka safed gulab le lo'],
+ ['Tammo ne ek nazar palat kar dekha. Irffu ka dil wahin ruk gaya.','Ek aur safed gulab'],
+ ['Tammo halka sa muskurayi. Irffu bola: Tammo, aap meri ho.','Poora guldasta le lo'],
+ ['Tammo Irffu ki, aur Irffu sirf Tammo ka.','Irffu kuch laya hai']];
+const BAATEIN=[
+ 'Tamanna, sabse pehle: maaf kar do. Aapka dil dukha hai to galti meri hai.',
+ 'Aap chup hoti ho to har taraf sunsaan lagta hai, chahe kitna bhi shor ho.',
+ 'Aapki ek muskurahat ke aage meri har zid chhoti hai.',
+ 'Wada karta hoon: pehle aapki poori baat sununga, phir kuch bolunga.',
+ 'Lamba safar saath karna hai. To pehla kadam main badhata hoon.'];
+/* =============================== */
+const IMG=window.NIKAH_IMAGES,BOX=window.RING_BOX;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let stage=0,count=0,light=.0,goal=0,dawn=0;
+const cv=$('scene'),tall=()=>innerWidth/innerHeight<=.8;
+let gl,pr,U={},kind='',tex=[],ready=0,rip=[],mixv=0;
+const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+const FS=`precision highp float;uniform sampler2D A,B;uniform vec2 R;uniform float T,M,S,G;uniform vec4 K[6];
+void main(){vec2 f=gl_FragCoord.xy/R;f.y=1.-f.y;float a=R.x/R.y;vec2 u=f;if(a<S){u.x=.5+(f.x-.5)*a/S;}else{u.y=.5+(f.y-.5)*S/a+.5*0.;}
+float v=u.y-.635;vec2 o=vec2(0.);float w=0.;
+if(v>.03){float d=1.73/(v*1.1);float X=(u.x-.5)*1.1*S*d;w=smoothstep(3.08,2.98,abs(X))*smoothstep(48.,40.,d)*smoothstep(2.9,3.1,d);
+if(w>0.){o.y+=sin(d*9.+T*1.1+sin(X*2.+T*.6)*1.4)*.0011+sin(d*21.-T*1.7+X*3.)*.0005;o.x+=sin(X*8.+d*3.+T*.9)*.0007;
+for(int i=0;i<6;i++){float t=T-K[i].z;if(K[i].w>.5&&t<7.){vec2 q=vec2(X-K[i].x,(d-K[i].y)*.8);float r=length(q);float z=r-t*1.15;float h=sin(z*15.)*exp(-z*z*5.)*exp(-t*.55);o+=normalize(q+1e-4)*vec2(1.,.7)*h*.013;}}}}
+vec2 c=u+o*w;vec3 n=texture2D(A,c).rgb,g=texture2D(B,c).rgb;
+float l=smoothstep(.55,1.,n.r)*smoothstep(.05,.4,n.r-n.b);n*=1.+l*.10*sin(T*7.+floor(u.x*9.)*2.3)*sin(T*3.1+floor(u.y*7.));
+n*=mix(.16+.5*l*(.3+G),1.,G*G*.6+G*.4);gl_FragColor=vec4(mix(n,g,M)+dot(o,vec2(2.,9.))*w,1.);}`;
+const init=()=>{try{gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(pr,x)};pr=gl.createProgram();sh(gl.VERTEX_SHADER,VS);sh(gl.FRAGMENT_SHADER,FS);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);for(const n of['A','B','R','T','M','S','K','G'])U[n]=gl.getUniformLocation(pr,n);gl.uniform1i(U.B,1)}catch{gl=null}};
+const ASP={tall:.6,wide:1760/990};
+const pick=async()=>{const k=tall()?'tall':'wide',q=IMG[k];
+ const bx=$('box'),w=innerWidth,h=innerHeight,A=ASP[k],bw=Math.max(w,h*A);bx.style.width=bw+'px';bx.style.height=bw/A+'px';
+ const c=Math.min(devicePixelRatio||1,k=='tall'?2:1.25);cv.width=cv.clientWidth*c;cv.height=cv.clientHeight*c;
+ if(k==kind)return;kind=k;$('dk').src=q.dark;$('fr').src=q.frame;
+ for(const[e,s,r]of[['lf',q.left,q.lr],['rt',q.right,q.rr]]){const m=$(e);m.src=s;m.style.cssText=`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`}
+ if(!gl){cv.style.backgroundImage=`url(${q.night})`;return}
+ const im=await Promise.all([load(q.night),load(q.dawn)]);if(kind!=k)return;
+ im.forEach((x,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]??=gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,x);for(const[p,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,p,v)});ready=1;draw(performance.now())};
+const now=()=>performance.now()/1e3;
+const draw=()=>{if(!ready)return;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,now());gl.uniform1f(U.M,mixv);gl.uniform1f(U.G,light);gl.uniform1f(U.S,ASP[kind]);const k=new Float32Array(24);rip.forEach((r,i)=>k.set([r[0],r[1],r[2],1],i*4));gl.uniform4fv(U.K,k);gl.drawArrays(gl.TRIANGLES,0,3)};
+let last=0;const loop=t=>{requestAnimationFrame(loop);if(document.hidden||t-last<30)return;last=t;mixv+=(dawn-mixv)*(still?1:.02);light+=(goal-light)*(still?1:.05);if(stage!=2)draw()};
+init();pick().catch(()=>{});addEventListener('resize',()=>{pick().then(draw).catch(()=>{})});requestAnimationFrame(loop);
+
+/* stages */
+const show=n=>{stage=n;for(const i of[1,2,3,4,5])$('s'+i).classList.toggle('on',i==n);if(n==2)paint(opened2?15:0);if(n==5)jp(js)};
+const g=$('gate');
+g.onclick=()=>{if(g.classList.contains('lit'))return;g.classList.add('lit');setTimeout(()=>g.classList.add('open'),still?0:2300);setTimeout(()=>{g.classList.add('gone');if(!stage)show(1)},still?0:6300)};
+
+/* lanterns */
+$('lamps').innerHTML=BAATEIN.map((_,i)=>{const L=[60,130,30,130,60][i];return`<button class="lamp${i?'':' next'}" style="animation-delay:-${i*1.3}s" aria-label="Chiragh ${i+1} jalao"><svg viewBox="-40 0 80 ${L+115}"><defs><radialGradient id="h${i}"><stop offset="0" stop-color="#ffd98f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb85a" stop-opacity="0"/></radialGradient></defs><path d="M0 0V${L}" stroke="#d9ac5c" stroke-width="1.6"/><g transform="translate(0 ${L})"><circle class="ha" cy="43" r="46" fill="url(#h${i})" opacity=".14"/><circle class="f" cy="43" r="80" fill="url(#h${i})"/><path d="M-5 0H5L17 18H-17Z" fill="#c8964a"/><path d="M1 0H5L17 18H5Z" fill="#8f6330"/><path d="M-17 18H17L23 44 13 70H-13L-23 44Z" fill="#12343f"/><path class="f" d="M-17 18H17L23 44 13 70H-13L-23 44Z" fill="#ffcf7d"/><path class="f" d="M0 28C9 42 8 53 0 56-8 53-9 42 0 28" fill="#fffbe9"/><path d="M-17 18H17L23 44 13 70H-13L-23 44ZM-7 18L-10 44-5 70M7 18L10 44 5 70M-23 44H23" fill="none" stroke="#d9a556" stroke-width="2.4"/><path d="M-13 70H13L7 80H-7Z" fill="#a87538"/><path d="M0 80V98" stroke="#b51f47" stroke-width="4"/></g></svg></button>`}).join('');
+const lamps=[...document.querySelectorAll('.lamp')];
+lamps.forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');b.classList.remove('next');const p=$('line');p.textContent=BAATEIN[count++];p.classList.remove('in');p.getBoundingClientRect();p.classList.add('in');goal=count/BAATEIN.length;
+ lamps.forEach(x=>x.classList.remove('next'));lamps.find(x=>!x.classList.contains('on'))?.classList.add('next');if(count==BAATEIN.length)$('to2').hidden=false});
+$('to2').onclick=()=>show(5);
+
+/* Irffu aur Tammo */
+const jc=$('jodi'),jx=jc.getContext('2d');let ji=[],js=0,jt=0;
+const cover=(c,x,m,a)=>{if(!m?.width)return;const W=c.width,H=c.height,s=Math.max(W/1320,H/1200);x.globalAlpha=a;x.drawImage(m,(W-1320*s)/2,W<H?0:Math.min(0,Math.max(H-1200*s,H*.42-1200*s*.42)),1320*s,1200*s);x.globalAlpha=1};
+const jp=(v)=>{const c=Math.min(devicePixelRatio||1,2);if(jc.width!=(jc.clientWidth*c|0)||jc.height!=(jc.clientHeight*c|0)){jc.width=jc.clientWidth*c;jc.height=jc.clientHeight*c}const a=Math.floor(v);cover(jc,jx,ji[a],1);if(v>a)cover(jc,jx,ji[a+1],v-a)};
+const jtxt=()=>{[$('jl').textContent,$('jb').textContent]=JODI[js]};jtxt();
+Promise.all(BOX.jodi.map((s,i)=>load(s).then(m=>ji[i]=m))).then(()=>jp(js)).catch(()=>{});
+$('jb').onclick=()=>{if(js==3)return show(2);if(jt)return;const a=js,t0=performance.now(),D=still?1:900;jt=1;js++;jtxt();const f=t=>{const u=Math.min(1,(t-t0)/D);jp(u<1?a+u*u*(3-2*u)*.999:js);if(u<1)requestAnimationFrame(f);else{jt=0;if(js==3)petals(16)}};requestAnimationFrame(f)};
+addEventListener('resize',()=>stage==5&&jp(js));
+const petals=n=>{if(!still)$('pet').innerHTML=Array.from({length:n},(_,i)=>`<i${i%5?'':' class="r"'} style="left:${Math.random()*100}%;--dx:${(Math.random()*160-80)|0}px;animation-duration:${5+Math.random()*6}s;animation-delay:${Math.random()*4}s;scale:${.7+Math.random()*.8}"></i>`).join('')};
+
+/* ring box */
+const rc=$('ring'),rx=rc.getContext('2d');let fr=[],opened2=false,cur=0;
+const paint=f=>{cur=f;const a=Math.floor(f),b=Math.min(15,a+1),t=f-a;if(!fr[0]?.width)return;const c=Math.min(devicePixelRatio||1,2),W=rc.width=rc.clientWidth*c,H=rc.height=rc.clientHeight*c,s=Math.max(W/1320,H/1200),x=(W-1320*s)/2,y=W<H?-H*.125:Math.min(0,Math.max(H-1200*s,H*.44-1200*s*.5));
+ const R=BOX.rect,put=i=>{if(i&&fr[i]?.width)rx.drawImage(fr[i],x+R[0]*s,y+R[1]*s,R[2]*s,R[3]*s)};rx.drawImage(fr[0],x,y,1320*s,1200*s);put(a);if(t>0){rx.globalAlpha=t;put(b);rx.globalAlpha=1}};
+Promise.all(BOX.frames.map((s,i)=>load(s).then(m=>fr[i]=m))).then(()=>paint(cur)).catch(()=>{});
+const openBox=()=>{if(opened2)return;opened2=true;rc.style.cursor='default';$('qh').textContent='';$('qp').textContent='';const t0=performance.now(),D=still?1:2600;
+ const step=t=>{const u=Math.min(1,(t-t0)/D);paint(u*15);if(u<1)requestAnimationFrame(step);else{$('qh').textContent='Tammo, maan jao na?';$('qp').textContent='Aapka Irffu is anguthi ke saath intezaar kar raha hai.';$('ans').hidden=false}};requestAnimationFrame(step)};
+rc.onclick=openBox;rc.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openBox()}};
+addEventListener('resize',()=>stage==2&&paint(cur));
+$('yes').onclick=()=>{goal=1;dawn=1;show(3);au.currentTime=0;bajao(au);petals(34)};
+$('no').onclick=()=>show(4);$('bk').onclick=()=>show(2);
+
+/* awaaz: dhun shuru se, phir "haan" par aayat. Dono kabhi saath nahi bajte */
+const dh=new Audio(window.AWAAZ.dhun),au=new Audio(window.AWAAZ.aayat);dh.loop=true;dh.volume=.55;
+const cr=()=>stage==3?au:dh;
+const lab=()=>{$('snd').textContent=au.paused?'Aayat phir se suno':'Aayat roko';$('vol').textContent=cr().paused?'Awaaz chalao':'Awaaz band';$('mw').classList.toggle('bj',!au.paused)};
+const bajao=a=>{(a==au?dh:au).pause();a.play().then(lab).catch(lab)};
+for(const a of[dh,au])a.onplay=a.onpause=a.onended=lab;
+$('snd').onclick=()=>au.paused?bajao(au):au.pause();
+$('vol').onclick=()=>cr().paused?bajao(cr()):cr().pause();
+let wasOn=null;document.addEventListener('visibilitychange',()=>{if(document.hidden){wasOn=[dh,au].find(a=>!a.paused);wasOn?.pause()}else if(wasOn){bajao(wasOn);wasOn=null}});
+g.addEventListener('click',()=>{if(dh.paused&&!stage)bajao(dh)});
+
+/* auto: sab khud chalta hai, chhoone par thoda rukta hai. Haan ya na hamesha Tammo chunegi */
+const RUKO=5200, SPEED=42; // har baat kitni der dikhe (ms), card scroll ki raftaar (px per second)
+let auto=!still,due=0,seen=0,pos=0,was=0;const cd=document.querySelector('#s3 .card');
+const alab=()=>{$('ap').textContent=auto?'Roko':'Khud chalao';$('ap').hidden=!(stage==1||stage==5||stage==3||stage==2&&!opened2)};
+const hold=ms=>due=Math.max(due,performance.now()+ms);
+$('ap').onclick=()=>{auto=!auto;due=performance.now()+(auto?600:0);pos=cd.scrollTop;alab()};
+for(const e of['pointerdown','wheel','touchmove','keydown'])addEventListener(e,x=>{if(x.target!==$('ap'))hold(RUKO)},{passive:true});
+const chal=t=>{requestAnimationFrame(chal);const dt=Math.min(.05,(t-was)/1e3);was=t;
+ if(stage!=seen){seen=stage;due=t+(stage==3?6500:stage==1?3800:stage==2?2600:RUKO);pos=0;if(stage==3)cd.scrollTop=0;alab()}
+ if(!auto||document.hidden)return;
+ if(t<due||cd.contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName)){pos=cd.scrollTop;return}
+ if(stage==3){const end=cd.scrollHeight-cd.clientHeight;if(Math.abs(cd.scrollTop-pos)>4)pos=cd.scrollTop;pos=Math.min(end,pos+SPEED*dt);cd.scrollTop=pos;if(pos>=end-1){auto=false;alab()}return}
+ due=t+RUKO;
+ if(stage==1)(lamps.find(l=>!l.classList.contains('on'))||$('to2')).click();
+ else if(stage==5)$('jb').click();
+ else if(stage==2&&!opened2){openBox();alab()}};
+requestAnimationFrame(chal);
+
+/* date and WhatsApp */
+const td=new Date,iso=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;$('dt').min=iso;
+const url=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const upd=()=>{const v=$('dt').value;let s='';if(v){const[y,m,d]=v.split('-').map(Number);s=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d))}
+ $('pick').textContent=s?s+", insha'Allah":'';$('w1').href=url(s?`Irfan, main maan gayi. Mangni ki tareekh: ${s}, insha'Allah.`:'Irfan, main maan gayi. Tareekh saath mein tay karte hain.');$('w2').href=url('Irfan, '+($('tx').value.trim()||'mujhe thoda waqt chahiye.'))};
+$('dt').oninput=$('tx').oninput=upd;upd();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:stage,d:$('dt').value,t:$('tx').value}));
+const back=d=>{if(!d?.s)return;g.classList.add('gone');$('dt').value=d.d||'';$('tx').value=d.t||'';upd();if(d.s>1){goal=1;lamps.forEach(l=>l.classList.add('on'));$('to2').hidden=false;count=5}if(d.s==3)dawn=1;show(d.s)};
+hot?.ready?hot.ready(back):back(hot?.data);
+}
+</script>
+</body>
+</html>
